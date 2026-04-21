@@ -1,0 +1,25 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+
+# Java / Maven
+target/
+*.class
+*.log
+
+# Environment
+.env
+
+# Node (if used later)
+node_modules/
+
+# Overleaf / temp
+*.aux
+*.out
+*.toc
+*.synctex.gz
