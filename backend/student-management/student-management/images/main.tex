@@ -1,0 +1,255 @@
+\documentclass[aspectratio=169, 11pt]{beamer}
+
+% --- UNIVERSAL PREAMBLE BLOCK ---
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont{sf}{Noto Sans}
+
+% --- BEAMER THEME SETTINGS ---
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% --- ADDITIONAL PACKAGES ---
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning}
+\usepackage{graphicx}
+\usepackage{array}
+
+% --- PRESENTATION METADATA ---
+\title[Student Management System]{Student Management System \\ \large using Full Stack Java}
+\author[Pawan Kumar Pandey]{Pawan Kumar Pandey}
+\institute[KIIT]{
+    Course: B.Tech CSE \\
+    College: KIIT
+}
+\date{}
+
+\begin{document}
+
+% --- Slide 1: Title Slide ---
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% --- Slide 2: Introduction ---
+\begin{frame}{Introduction}
+    \begin{columns}[T]
+        \begin{column}{0.50\textwidth}
+            \begin{block}{Project Overview}
+                \begin{itemize}
+                    \item This project is a \textbf{full-stack web application}.
+                    \item Built entirely using \textbf{Java Spring Boot}.
+                    \item Used to manage student and course records efficiently.
+                    \item Provides a highly user-friendly and secure digital interface.
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.46\textwidth}
+            \centering
+            \framebox{\parbox{\linewidth}{\centering
+              \vspace{2cm}
+              \textbf{[Dashboard Overview Image]} \\
+              \vspace{2cm}
+            }}
+            \\[0.2cm]
+            {\scriptsize Dashboard Overview}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- Slide 3: Problem Statement ---
+\begin{frame}{Problem Statement}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{alertblock}{Current Challenges}
+                \begin{itemize}
+                    \item Manual record management is highly inefficient.
+                    \item Data redundancy and human errors occur frequently.
+                    \item Extremely difficult to search and update legacy records.
+                \end{itemize}
+            \end{alertblock}
+        \end{column}
+        
+        \begin{column}{0.48\textwidth}
+            \begin{exampleblock}{The Need}
+                \begin{itemize}
+                    \item Urgent need for a \textbf{centralized digital solution}.
+                    \item System must be fast, reliable, and accessible.
+                \end{itemize}
+            \end{exampleblock}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- Slide 4: Objectives ---
+\begin{frame}{System Objectives}
+    \begin{itemize}
+        \item \textbf{Web-Based:} Build an accessible web-based student management platform.
+        \item \textbf{Data Operations:} Implement comprehensive CRUD (Create, Read, Update, Delete) operations.
+        \item \textbf{Security:} Provide a robust and secure login system.
+        \item \textbf{Modern UI:} Create a responsive, intuitive, and modern User Interface.
+    \end{itemize}
+\end{frame}
+
+% --- Slide 5: Tech Stack ---
+\begin{frame}{Technology Stack}
+    \begin{columns}[T]
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Frontend}
+                HTML, CSS, Bootstrap, Thymeleaf
+            \end{block}
+            \begin{block}{Backend}
+                Java, Spring Boot
+            \end{block}
+            \begin{block}{Database}
+                H2 Database (In-Memory)
+            \end{block}
+        \end{column}
+        
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Security}
+                Spring Security
+            \end{block}
+            \begin{block}{Build Tool}
+                Maven
+            \end{block}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- Slide 6: System Architecture ---
+\begin{frame}{System Architecture (MVC)}
+    \centering
+    \vspace{0.5cm}
+    
+    \begin{tikzpicture}[
+        node distance = 1cm,
+        box/.style = {rectangle, draw=blue!80!black, fill=blue!10, thick, minimum width=2.6cm, minimum height=1.5cm, align=center, rounded corners},
+        arrow/.style = {->, thick, >=Stealth, draw=gray!80!black}
+    ]
+        \node[box] (controller) {\textbf{Controller} \\ \scriptsize handles requests};
+        \node[box, right=of controller] (service) {\textbf{Service} \\ \scriptsize business logic};
+        \node[box, right=of service] (repo) {\textbf{Repository} \\ \scriptsize db interaction};
+        \node[box, right=of repo] (entity) {\textbf{Entity} \\ \scriptsize data model};
+
+        \draw[arrow] (controller) -- (service);
+        \draw[arrow] (service) -- (repo);
+        \draw[arrow] (repo) -- (entity);
+    \end{tikzpicture}
+    
+    \vspace{1cm}
+    
+    \begin{itemize}
+        \item The application follows a strict \textbf{Model-View-Controller (MVC)} design pattern, ensuring a clear separation of concerns.
+    \end{itemize}
+\end{frame}
+
+% --- Slide 7: Features ---
+\begin{frame}{Key Features}
+    \begin{columns}[T]
+        \begin{column}{0.45\textwidth}
+            \begin{block}{Core Functionalities}
+                \begin{itemize}
+                    \item \textbf{Secure Admin Login}
+                    \item \textbf{Student Module:} Add, Edit, Delete
+                    \item \textbf{Course Management}
+                    \item \textbf{Search Functionality}
+                    \item \textbf{Dashboard Analytics}
+                \end{itemize}
+            \end{block}
+        \end{column}
+        \begin{column}{0.50\textwidth}
+            \centering
+            \framebox{\parbox{\linewidth}{\centering
+              \vspace{2cm}
+              \textbf{[Student Management Interface Image]} \\
+              \vspace{2cm}
+            }}
+            \\[0.15cm]
+            {\scriptsize Student Management Interface}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- Slide 8: Screenshots ---
+\begin{frame}{System Interface Screenshots}
+    \centering
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \centering
+            \framebox{\parbox{\linewidth}{\centering\vspace{1cm}\textbf{[Login Image]}\vspace{1cm}}}
+            \\[-0.05cm]
+            {\scriptsize Fig 1: Login Page}
+            
+            \vspace{0.2cm}
+            \framebox{\parbox{\linewidth}{\centering\vspace{1cm}\textbf{[Students Image]}\vspace{1cm}}}
+            \\[-0.05cm]
+            {\scriptsize Fig 3: Students Page}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \framebox{\parbox{\linewidth}{\centering\vspace{1cm}\textbf{[Dashboard Image]}\vspace{1cm}}}
+            \\[-0.05cm]
+            {\scriptsize Fig 2: Dashboard}
+            
+            \vspace{0.2cm}
+            \framebox{\parbox{\linewidth}{\centering\vspace{1cm}\textbf{[Courses Image]}\vspace{1cm}}}
+            \\[-0.05cm]
+            {\scriptsize Fig 4: Courses Page}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- Slide 9: Unique Features ---
+\begin{frame}{What Makes It Unique?}
+    \begin{columns}[T]
+        \begin{column}{0.48\textwidth}
+            \begin{itemize}
+                \item \textbf{Clean Codebase:} Strict MVC structure.
+                \item \textbf{Secure Authentication:} Admin login enabled.
+                \item \textbf{Premium UI Design:} Modern cards, icons, and analytics.
+                \item \textbf{Fast Execution:} Lightweight H2 in-memory database.
+                \item \textbf{Easy to Use:} User-friendly interface.
+            \end{itemize}
+        \end{column}
+        \begin{column}{0.48\textwidth}
+            \centering
+            \framebox{\parbox{\linewidth}{\centering\vspace{2cm}\textbf{[Premium Dashboard UI Image]}\vspace{2cm}}}
+            \\[0.15cm]
+            {\scriptsize Premium Dashboard UI}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% --- Slide 10: Future Scope ---
+\begin{frame}{Future Enhancements}
+    \begin{exampleblock}{Upcoming Features}
+        \begin{itemize}
+            \item \textbf{Export Functionality:} Download records to PDF or Excel formats.
+            \item \textbf{Media Support:} Allow uploading student profile pictures.
+            \item \textbf{Access Control:} Role-based login for multiple users.
+            \item \textbf{Scalability:} Migrate to MySQL or PostgreSQL.
+            \item \textbf{Integration:} Build REST APIs for mobile application support.
+        \end{itemize}
+    \end{exampleblock}
+\end{frame}
+
+% --- Slide 11: Conclusion ---
+\begin{frame}{Conclusion}
+    \begin{block}{Summary}
+        \begin{itemize}
+            \item \textbf{Success:} Successfully built a functional, full-stack application.
+            \item \textbf{Impact:} Solves real-world manual record management problems.
+            \item \textbf{Scalable:} Easy to extend and improve further.
+            \item \textbf{Integration:} Demonstrates frontend-backend-database connectivity.
+        \end{itemize}
+    \end{block}
+    
+    \vspace{0.5cm}
+    \centering
+    \Large \textbf{Thank You!}
+\end{frame}
+
+\end{document}
